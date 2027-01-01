@@ -1,0 +1,343 @@
+/* 色はここでまとめて管理する */
+:root {
+  --bg: #eef1f0;
+  --surface: #ffffff;
+  --text: #1c2526;
+  --muted: #5a6667;
+  --line: #d3dad9;
+  --control-line: #84908f;
+  --stamp: #c8321f;
+  --focus: #1f6fb2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141819;
+    --surface: #1e2425;
+    --text: #e6ebea;
+    --muted: #9aa7a6;
+    --line: #333c3d;
+    --control-line: #748180;
+    --stamp: #d4452f;
+    --focus: #6db3ea;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: clamp(24px, 8vh, 72px) 16px 32px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 見出しと残り件数 */
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+#summary {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#summary:focus {
+  outline: none;
+}
+
+/* 入力欄 */
+#add-form {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 1rem;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+#add-form button {
+  padding: 0 20px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+#save-error {
+  margin: 12px 0 0;
+  padding-left: 12px;
+  border-left: 4px solid var(--stamp);
+}
+
+/* 絞り込みと一括削除 */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin: 16px 0 8px;
+  font-size: 0.875rem;
+}
+
+#filters {
+  display: flex;
+  gap: 4px;
+}
+
+#filters button {
+  padding: 0 12px;
+  color: var(--muted);
+}
+
+#filters button[aria-pressed="true"] {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+#clear-done {
+  padding: 0 12px;
+  color: var(--muted);
+}
+
+/* 一覧 */
+#list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+#list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 6px 8px 6px 14px;
+}
+
+#list li + li {
+  border-top: 1px solid var(--line);
+}
+
+#list label {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 9px 0;
+  cursor: pointer;
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.is-done .text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* チェックすると「済」の判子が押される */
+input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid var(--control-line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+input[type="checkbox"]::before {
+  content: "済";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin: -2px; /* 枠線の太さの分だけ広げ、丸の中心に合わせる */
+  border-radius: 50%;
+  background: var(--stamp);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(1.7) rotate(-8deg);
+}
+
+input[type="checkbox"]:checked {
+  border-color: transparent;
+}
+
+input[type="checkbox"]:checked::before {
+  opacity: 1;
+  transform: rotate(-8deg);
+  transition: transform 160ms ease-in, opacity 80ms;
+}
+
+.row-button {
+  padding: 0 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) {
+  .row-button:hover,
+  #clear-done:hover,
+  #filters button:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  #add-form button:hover {
+    opacity: 0.85;
+  }
+}
+
+/* 編集中の行 */
+#list input[type="text"] {
+  min-height: 44px;
+  margin-left: -6px;
+  padding: 0 10px;
+}
+
+.edit-hint {
+  align-self: center;
+  padding: 0 8px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+#empty {
+  margin: 0;
+  padding: 40px 16px;
+  border: 1px dashed var(--control-line);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* 削除したあとのお知らせ。一覧が長くても画面の下に見える */
+#notice-area {
+  position: sticky;
+  bottom: 16px;
+  margin-top: 16px;
+}
+
+#notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px 4px 16px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+}
+
+#notice-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#undo {
+  flex: none;
+  padding: 0 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"]:checked::before {
+    transition: none;
+  }
+}
+
+/* ハイコントラスト表示では、標準のチェックボックスに戻す */
+@media (forced-colors: active) {
+  input[type="checkbox"] {
+    appearance: auto;
+  }
+
+  input[type="checkbox"]::before {
+    content: none;
+  }
+}
